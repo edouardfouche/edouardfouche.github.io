@@ -26,6 +26,9 @@ for key in sorted(B):
         extra.append(f"formulas {fb['formulas']}->{fa['formulas']}")
     if fa["overflow"]:
         extra.append("OVERFLOW " + ", ".join(fa["wide"][:3]))
+    if "shot" not in B[key] or "shot" not in A[key]:
+        print(f"NOSHOT {key[0][:58]:58s} @{key[1]:<4} (the renderer could not take the screenshot)")
+        continue
     ib = Image.open(os.path.join(before, os.path.basename(B[key]["shot"]))).convert("RGB")
     ia = Image.open(os.path.join(after, os.path.basename(A[key]["shot"]))).convert("RGB")
     if ib.size != ia.size:

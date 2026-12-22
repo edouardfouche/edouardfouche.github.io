@@ -371,3 +371,64 @@ body.publications .subcontent-wrapper {
     padding-right: 50px;
   }
 }
+
+/* MENU HEIGHT ON PHONES AND TABLETS
+-------------------------------------------------- */
+/* Bootstrap caps the open menu at 340px and scrolls the rest inside it. With six items the profile icons
+   fell below that cap. The navbar scrolls with the page (it is not fixed), so the cap is not needed. */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    max-height: none;
+  }
+}
+
+/* TABLET NAVBAR (768-991px)
+-------------------------------------------------- */
+/* With the name as the brand and "Blog" as a menu item, the navbar does not fit on one row below 992px:
+   the profile icons wrapped onto a second row. Between 768 and 991px it therefore collapses behind the
+   menu button, as on phones, while keeping its tablet look (detached, rounded corners). These rules undo
+   Bootstrap's "min-width: 768px" navbar rules (css/bootstrap.css) and the ones above, and restore the
+   phone values, including the local item padding (20px top, 10px bottom). The inner .container takes
+   the navbar's width (Bootstrap gives it 750px inside a 720px navbar), so that the open menu and the
+   button stay inside the rounded box, and the menu items line up with the name. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-wrapper .navbar > .container {
+    width: auto;
+  }
+  .navbar-header {
+    float: none;
+  }
+  .navbar-toggle {
+    display: block;
+  }
+  .navbar-collapse {
+    border-top: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .navbar-collapse.collapse {
+    display: none !important;
+  }
+  .navbar-collapse.collapse.in {
+    display: block !important;
+  }
+  .navbar-nav {
+    float: none !important;
+    margin: 7.5px 0;
+  }
+  .navbar-nav > li {
+    float: none;
+  }
+  .navbar-nav > li > a {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+  .navbar-right {
+    float: left !important;
+    padding-left: 5px;
+  }
+  .navbar-right:last-child,
+  .navbar-nav.navbar-right:last-child {
+    margin-right: 0;
+    padding-right: 0;
+  }
+}

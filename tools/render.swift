@@ -7,7 +7,7 @@
 //         AXE=/path/axe.min.js   also run axe-core (WCAG 2.0-2.2 A/AA + best practices) on each page
 //
 // For each page and width it writes a full-page screenshot <name>-<width>.png (1x, capped at 16000 px),
-// and at 375 px it taps the phone menu button and writes <name>-375-menu.png. results.json lists, per
+// and below 992 px it taps the menu button and writes <name>-<width>-menu.png. results.json lists, per
 // page and width: navbar height, overflow (elements wider than the window), Caladea font states,
 // MathJax formula count, phone menu state and (with AXE) the axe violations.
 // Simple Analytics, giscus and Google Forms are blocked (no page views, deterministic screenshots).
@@ -65,6 +65,9 @@ const t = document.querySelector('.navbar-toggle');
 if (!t) return 'no-toggle';
 t.click();
 await new Promise(r => setTimeout(r, 700));
+// The window is off screen, so WebKit does not advance CSS transitions: the collapse animation stays at
+// height 0. Finish it, as a visible browser would after 0.35 s.
+document.getAnimations().forEach(a => a.finish());
 const c = document.querySelector('.navbar-collapse');
 return c && c.classList.contains('in') ? 'opens' : 'does-not-open';
 """
@@ -151,11 +154,11 @@ final class Runner: NSObject, WKNavigationDelegate {
                 await pause(3.0)  // lazy images and progressive JPEGs
                 let shot = "\(outDir)/\(name)-\(Int(w)).png"
                 if await snapshot(w, fullH, shot) { row["shot"] = shot }
-                if w == 375 {
+                if w < 992 {  // the navbar collapses behind the menu button below 992px
                     row["menu"] = await js(menuJS) ?? "error"
                     setSize(w, 700)
                     await pause(0.8)
-                    _ = await snapshot(w, 700, "\(outDir)/\(name)-375-menu.png")
+                    _ = await snapshot(w, 700, "\(outDir)/\(name)-\(Int(w))-menu.png")
                 }
                 results.append(row)
                 FileHandle.standardError.write("done \(path) @\(Int(w))\n".data(using: .utf8)!)

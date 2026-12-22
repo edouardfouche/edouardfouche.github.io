@@ -10,7 +10,7 @@ repository, e.g. in a temporary folder.
 | `html_audit.py` | Static checks of a built site: parse errors, duplicate IDs, one `<h1>` per page, heading skips, missing or generic `alt`, empty links, `http://` resources, third-party hosts, missing internal targets. Writes a JSON report that also lists every external link. |
 | `check_url.sh` | Status of one URL (HEAD, then ranged GET), for checking the external links in parallel. |
 | `dead_css.py` | Rules of a stylesheet that match no element on any built page. |
-| `render.swift` | macOS only. Renders pages in WebKit at 1280 and 375 px: full-page screenshots, phone-menu test, overflow, navbar height, fonts, MathJax formulas, and optionally axe-core. |
+| `render.swift` | macOS only. Renders pages in WebKit at 1280 and 375 px (or the widths in `WIDTHS`): full-page screenshots, the menu test with a screenshot of the open menu at every width below 992 px, overflow, navbar height, fonts, MathJax formulas, and optionally axe-core. The navbar breakpoints are 768 and 992 px, so check a tablet width such as `WIDTHS=1280,1010,900,375` after a navbar change. |
 | `compare_shots.py` | Compares two `render.swift` runs pixel by pixel (the before/after check behind "pixel-identical" in `docs/`). |
 | `optimize_image.py` | Prepares an image for a post: at most 1440 px wide, metadata (GPS) removed, ICC kept, JPEG quality chosen for PSNR ≥ 38 dB. |
 | `add_image_sizes.py` | Adds `width`/`height` to the images in `_posts/` that lack them. |

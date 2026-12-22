@@ -57,6 +57,10 @@ title, description, permalink). Each page's real content is hand-written HTML in
 `default.html`) is a full `<!doctype html>` page that includes `head.html`, `navbar.html`,
 `footer.html` and `script.html` itself. Change shared page chrome in `_includes/`. A new top-level page
 needs its own layout, a stub `.md`, and a link in `_includes/navbar.html`.
+The navbar shows the name as its brand and "Blog" as the first menu item. Below 992px it collapses behind
+the menu button, on tablets too (the "TABLET NAVBAR" rules in `css/customstyle.css`), because the full
+row needs about 870px. A longer menu can wrap at 992px and wider, so check the width of the row
+after you add an item (see `docs/2026-12-22-navbar-name.md`).
 
 **Page structure (accessibility):** the navbar is a `<nav>`, the footer a `<footer>`, and each layout
 wraps its content (not the navbar or footer) in one `<main>`. Every page has exactly one `<h1>`: the page
