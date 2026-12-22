@@ -92,3 +92,9 @@ cdnjs) at 1280, 1010, 900, 785 and 375 px windows. These are viewports of 1263, 
   knight's-tour post at 375, whose animated GIF shows another frame, as expected.
 - Overflow: at 785 px no page is wider than the window any more (before: 774 px in a 768 px viewport). At
   1010 px the known nested-container overflow of the handover is unchanged.
+
+After the deploy of `633b909`: the live home page has the new navbar brand, and Cloudflare served the
+new `css/customstyle.css` (with the "TABLET NAVBAR" rules) at the location tested
+(`cf-cache-status: EXPIRED`, so it fetched a fresh copy). Other Cloudflare locations can serve the old
+copy for up to 4 hours. Until then, tablets there get the new HTML with the old CSS, which means the
+two-row navbar. Purging that URL in Cloudflare removes the risk.
