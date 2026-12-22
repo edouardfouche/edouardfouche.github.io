@@ -59,6 +59,9 @@ Their URLs on edouardfouche.com now return 404. If a file turns out to be linked
 only differences are the deleted files under `img/` and the build time in `feed.xml`. No page,
 stylesheet, script or feed in the new build contains the name of a deleted file.
 
+After the deploy of `66434ad`, `/img/gallery/picture_1.png` and `/img/profilpic.jpg` return 404 on the
+live site, while `/img/favicon.png`, a press-package photo and the home page return 200.
+
 ## The home page proposal
 
 Rendered from `proposal/home-intro` (`b9c9b5a`) with `tools/render.swift` at 1280 and 375 px, next to
